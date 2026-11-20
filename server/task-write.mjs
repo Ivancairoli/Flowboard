@@ -83,9 +83,14 @@ export function createTaskWriter({ config, projectUrl, request, batch }) {
       if (
         !parent ||
         normalize(parent.fields['System.TeamProject']) !== normalize(input.project) ||
-        !['user story', 'product backlog item', 'issue', 'requirement', 'bug'].includes(
-          normalize(parent.fields['System.WorkItemType']),
-        )
+        ![
+          'user story',
+          'caso de usuario',
+          'product backlog item',
+          'issue',
+          'requirement',
+          'bug',
+        ].includes(normalize(parent.fields['System.WorkItemType']))
       ) {
         throw new ConnectionError(
           'INVALID_PARENT',
@@ -109,13 +114,23 @@ export function createTaskWriter({ config, projectUrl, request, batch }) {
             .filter((id) => Number.isSafeInteger(id) && id > 0),
         ),
       ];
-      const children = (await batch(childIds)).filter(
-        (child) => normalize(child.fields['System.WorkItemType']) === 'task',
+      const children = (await batch(childIds)).filter((child) =>
+        ['task', 'tarea'].includes(normalize(child.fields['System.WorkItemType'])),
       );
-      const taskStates = await request(`${projectUrl}/_apis/wit/workitemtypes/Task/states`);
+      const statesByType = new Map();
+      for (const type of new Set([
+        'Task',
+        ...children.map((child) => child.fields['System.WorkItemType']),
+      ])) {
+        const data = await request(
+          `${projectUrl}/_apis/wit/workitemtypes/${encodeURIComponent(type)}/states`,
+        );
+        statesByType.set(type, data.value);
+      }
       const removed = (child) =>
-        taskStates.value.find((s) => s.name === child.fields['System.State'])?.category ===
-        'Removed';
+        statesByType
+          .get(child.fields['System.WorkItemType'])
+          ?.find((s) => s.name === child.fields['System.State'])?.category === 'Removed';
       const results = [];
       let stopped = false;
       for (const task of input.tasks) {

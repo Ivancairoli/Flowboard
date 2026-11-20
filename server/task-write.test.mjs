@@ -43,7 +43,7 @@ function fixture({ existing = [], create, parentFields = {}, organization = rand
           ),
         });
       }
-      if (url.includes('/Task/states?'))
+      if (url.includes('/Task/states?') || url.includes('/Tarea/states?'))
         return json({ value: [{ name: 'Removed', category: 'Removed' }] });
       if (url.includes('/workitems/$Task?')) {
         assert.equal(options.method, 'POST');
@@ -81,6 +81,43 @@ test('creation inherits scope, safely renders descriptions, sets specialty and p
   assert.equal(again.results[0].status, 'existing');
   assert.equal(writes.length, 1);
   assert.equal(JSON.stringify(result).includes('private-fake-pat'), false);
+});
+
+test('creates tasks under Spanish user stories with inherited scope and prevents duplicate Spanish tasks', async () => {
+  for (const type of ['Caso de usuario', ' CASO DE USUARIO ', 'User Story']) {
+    const { load, writes } = fixture({
+      parentFields: { 'System.WorkItemType': type },
+      existing: [
+        {
+          id: 7,
+          fields: {
+            'System.WorkItemType': 'Tarea',
+            'System.Title': 'Existente',
+            'System.State': 'Active',
+          },
+        },
+        {
+          id: 8,
+          fields: {
+            'System.WorkItemType': 'Tarea',
+            'System.Title': 'Nueva',
+            'System.State': 'Removed',
+          },
+        },
+      ],
+    });
+    const result = await load.createTasks(input([task('Existente'), task('Nueva')]));
+    assert.deepEqual(
+      result.results.map((r) => r.status),
+      ['duplicate', 'created'],
+    );
+    assert.equal(writes.length, 1);
+    const fields = Object.fromEntries(writes[0].map((op) => [op.path, op.value]));
+    assert.equal(fields['/fields/System.AreaPath'], 'Pages\\Area');
+    assert.equal(fields['/fields/System.IterationPath'], 'Pages\\Sprint 2');
+    assert.equal(fields['/relations/-'].rel, 'System.LinkTypes.Hierarchy-Reverse');
+    assert.ok(fields['/relations/-'].url.endsWith('/workItems/1'));
+  }
 });
 
 test('initializes effort per task without rewriting hours on retry', async () => {
