@@ -8,30 +8,30 @@
   align-items: center;
   gap: 6px 10px;
   padding: 10px;
-  border: 1px solid #e1e6ee;
+  border: 1px solid var(--fb-e1e6ee);
   border-radius: 8px;
-  background: #fff;
+  background: var(--fb-ffffff);
   transition: border-color 0.2s;
 }
 .story-card:hover {
-  border-color: #aabce6;
+  border-color: var(--fb-aabce6);
 }
 .story-card.selected {
-  border-color: #7398ed;
+  border-color: var(--fb-7398ed);
   box-shadow: 0 0 0 2px #4779ff12;
 }
 .story-card.carryover {
-  border: 2px solid #c65b0a;
+  border: 2px solid var(--fb-c65b0a);
   border-left-width: 5px;
-  background: #fff8ed;
+  background: var(--fb-fff8ed);
 }
 .story-card.carryover.selected {
-  outline: 2px solid #4779ff;
+  outline: 2px solid var(--fb-4779ff);
   outline-offset: 2px;
 }
 .carryover-label {
   grid-column: 1 / -1;
-  color: #963d05;
+  color: var(--fb-963d05);
   font-size: 11px;
   font-weight: 700;
 }
@@ -47,7 +47,7 @@ h3,
   gap: 8px;
 }
 .story-id {
-  color: #798598;
+  color: var(--fb-798598);
   font-size: 10px;
 }
 .badge {
@@ -117,16 +117,16 @@ h3 {
   font-weight: 700;
 }
 .ivan {
-  background: #d9e5f3;
-  color: #446387;
+  background: var(--fb-d9e5f3);
+  color: var(--fb-446387);
 }
 .laura {
-  background: #f3dfd5;
-  color: #996450;
+  background: var(--fb-f3dfd5);
+  color: var(--fb-996450);
 }
 .tester {
-  background: #ece2fa;
-  color: #8255b1;
+  background: var(--fb-ece2fa);
+  color: var(--fb-8255b1);
 }
 .status {
   grid-column: 1 / -1;
@@ -147,7 +147,7 @@ h3 {
 }
 .progress-row mat-progress-bar {
   border-radius: 8px;
-  --mat-progress-bar-track-color: #edf0f5;
+  --mat-progress-bar-track-color: var(--fb-edf0f5);
   --mat-progress-bar-active-indicator-color: currentColor;
 }
 .progress-row strong {
@@ -156,7 +156,7 @@ h3 {
   font-weight: 600;
 }
 .progress-row strong span {
-  color: #8d96a6;
+  color: var(--fb-8d96a6);
 }
 .story-footer {
   display: flex;
@@ -175,28 +175,28 @@ h3 {
   margin-left: 3px;
 }
 .blue {
-  color: #4675e8;
-  background: #edf3ff;
+  color: var(--fb-4675e8);
+  background: var(--fb-edf3ff);
 }
 .amber {
-  color: #b07a20;
-  background: #fff7e7;
+  color: var(--fb-b07a20);
+  background: var(--fb-fff7e7);
 }
 .purple {
-  color: #9160ce;
-  background: #f5effe;
+  color: var(--fb-9160ce);
+  background: var(--fb-f5effe);
 }
 .green {
-  color: #249873;
-  background: #eaf8f2;
+  color: var(--fb-249873);
+  background: var(--fb-eaf8f2);
 }
 .red {
-  color: #c44f5b;
-  background: #fff0f1;
+  color: var(--fb-c44f5b);
+  background: var(--fb-fff0f1);
 }
 .gray {
-  color: #7e899b;
-  background: #f0f2f6;
+  color: var(--fb-7e899b);
+  background: var(--fb-f0f2f6);
 }
 
 .real-assignees {
@@ -206,7 +206,7 @@ h3 {
 .assigned-label {
   display: block;
   font-size: 10px;
-  color: #66768c;
+  color: var(--fb-66768c);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -221,11 +221,11 @@ h3 {
 .task-count {
   margin-left: auto;
   font-size: 10px;
-  color: #8691a3;
+  color: var(--fb-8691a3);
 }
 .unknown-progress {
   font-size: 10px;
-  color: #8792a3;
+  color: var(--fb-8792a3);
 }
 
 .real-assignees app-task-specialties {
@@ -234,7 +234,7 @@ h3 {
 
 .story-iteration {
   font-size: 10px;
-  color: #788299;
+  color: var(--fb-788299);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -242,14 +242,14 @@ h3 {
 }
 .bug-count {
   font-size: 10px;
-  color: #69758a;
+  color: var(--fb-69758a);
 }
 .bug-count.has-open-bugs {
-  color: #b13d4c;
+  color: var(--fb-b13d4c);
   font-weight: 600;
 }
 
 .teal {
-  color: #087e8b;
-  background: #e8f7f9;
+  color: var(--fb-087e8b);
+  background: var(--fb-e8f7f9);
 }

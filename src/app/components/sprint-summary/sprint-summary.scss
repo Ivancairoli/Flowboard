@@ -16,8 +16,8 @@
   align-items: center;
   gap: 15px;
   padding: 19px;
-  background: #fff;
-  border: 1px solid #e5e9f0;
+  background: var(--fb-ffffff);
+  border: 1px solid var(--fb-e5e9f0);
   border-radius: 10px;
   box-shadow: 0 2px 3px #152a4a02;
 }
@@ -51,12 +51,12 @@
 .metric div > span {
   display: block;
   font-size: 11px;
-  color: #858d9c;
+  color: var(--fb-858d9c);
   margin-top: 6px;
 }
 .metric-note {
   margin-left: auto;
-  color: #adb3bd;
+  color: var(--fb-adb3bd);
   font-size: 9px;
 }
 .metric-dot {
@@ -67,20 +67,20 @@
   background: currentColor !important;
 }
 .blue {
-  color: #4675e8;
-  background: #edf3ff;
+  color: var(--fb-4675e8);
+  background: var(--fb-edf3ff);
 }
 .amber {
-  color: #c18a27;
-  background: #fff7e7;
+  color: var(--fb-c18a27);
+  background: var(--fb-fff7e7);
 }
 .purple {
-  color: #9763d8;
-  background: #f5effe;
+  color: var(--fb-9763d8);
+  background: var(--fb-f5effe);
 }
 .green {
-  color: #27a279;
-  background: #eaf8f2;
+  color: var(--fb-27a279);
+  background: var(--fb-eaf8f2);
 }
 @media (max-width: 1150px) {
   .metric-note {
@@ -196,6 +196,6 @@
 }
 
 .teal {
-  color: #087e8b;
-  background: #e8f7f9;
+  color: var(--fb-087e8b);
+  background: var(--fb-e8f7f9);
 }

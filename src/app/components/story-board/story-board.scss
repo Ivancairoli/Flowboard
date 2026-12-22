@@ -32,16 +32,16 @@ h1 {
 }
 .section-heading h1 span {
   margin-left: 7px;
-  background: #eceff5;
-  border: 1px solid #e3e7ee;
-  color: #8c95a4;
+  background: var(--fb-eceff5);
+  border: 1px solid var(--fb-e3e7ee);
+  color: var(--fb-8c95a4);
   padding: 2px 6px;
   border-radius: 5px;
   font-size: 10px;
 }
 .demo-label {
   font-size: 10px;
-  color: #959caa;
+  color: var(--fb-959caa);
 }
 
 .story-list {
@@ -53,17 +53,17 @@ h1 {
   overflow: auto;
   padding-bottom: 8px;
   scrollbar-width: thin;
-  scrollbar-color: #d3dbea transparent;
+  scrollbar-color: var(--fb-d3dbea) transparent;
 }
 .stage-column {
   display: flex;
   flex-direction: column;
   min-height: 0;
   min-width: 0;
-  border: 1px solid #e4e8ef;
+  border: 1px solid var(--fb-e4e8ef);
   border-top: 3px solid var(--stage-color);
   border-radius: 10px;
-  background: #f0f3f8;
+  background: var(--fb-f0f3f8);
   overflow: hidden;
 }
 .stage-heading {
@@ -77,7 +77,7 @@ h1 {
 }
 .stage-heading h3 {
   margin: 0;
-  color: #46526a;
+  color: var(--fb-46526a);
   font-size: 12px;
   font-weight: 650;
 }
@@ -89,7 +89,7 @@ h1 {
   height: 23px;
   flex-shrink: 0;
   border-radius: 7px;
-  background: #ffffffb3;
+  background: var(--fb-ffffff, #fff);
   font-size: 11px;
   font-weight: 650;
 }
@@ -105,7 +105,7 @@ h1 {
   overflow-y: auto;
   padding: 8px;
   scrollbar-width: thin;
-  scrollbar-color: #d3dbea transparent;
+  scrollbar-color: var(--fb-d3dbea) transparent;
 }
 .stage-stories app-story-card {
   display: block;
@@ -124,11 +124,11 @@ h1 {
 }
 .stage-empty {
   margin: 0;
-  border: 1px dashed #cfd7e4;
+  border: 1px dashed var(--fb-cfd7e4);
   border-radius: 8px;
   padding: 24px 10px;
   text-align: center;
-  color: #8a94a5;
+  color: var(--fb-8a94a5);
   font-size: 11px;
 }
 .board-footer {
@@ -136,21 +136,21 @@ h1 {
   flex-wrap: wrap;
   gap: 6px 12px;
   justify-content: space-between;
-  color: #a5adba;
+  color: var(--fb-a5adba);
   font-size: 9px;
   padding: 7px 0;
 }
 .creator-credit {
-  color: #66768c;
+  color: var(--fb-66768c);
 }
 .board-footer i {
-  color: #40b38b;
+  color: var(--fb-40b38b);
   margin-right: 5px;
 }
 .empty {
   text-align: center;
   padding: 12px;
-  color: #8993a4;
+  color: var(--fb-8993a4);
   flex-shrink: 0;
 }
 .empty h3 {

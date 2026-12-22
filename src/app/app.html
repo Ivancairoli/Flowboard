@@ -90,3 +90,5 @@
     </main>
   </div>
 }
+
+<button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-label]="darkMode() ? 'Activar modo claro' : 'Activar modo oscuro'" [attr.title]="darkMode() ? 'Activar modo claro' : 'Activar modo oscuro'" [attr.aria-pressed]="darkMode()">{{ darkMode() ? '☀' : '☾' }}</button>

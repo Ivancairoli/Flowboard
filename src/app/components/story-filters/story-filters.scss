@@ -14,8 +14,8 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  background: #fff;
-  border: 1px solid #e2e7ef;
+  background: var(--fb-ffffff);
+  border: 1px solid var(--fb-e2e7ef);
   border-radius: 7px;
   height: 37px;
   padding: 0 11px;
@@ -24,7 +24,7 @@
 }
 .search > span {
   font-size: 23px;
-  color: #929baa;
+  color: var(--fb-929baa);
 }
 .search input {
   width: 100%;
@@ -33,26 +33,26 @@
   outline: none;
   font-size: 11px;
   background: transparent;
-  color: #39445b;
+  color: var(--fb-39445b);
 }
 .search:focus-within {
-  border-color: #6286ea;
+  border-color: var(--fb-6286ea);
 }
 .search input::placeholder {
-  color: #a1a8b5;
+  color: var(--fb-a1a8b5);
 }
 .filter-select {
   flex: 0 0 clamp(180px, 18vw, 280px);
   min-width: 0;
   box-sizing: border-box;
-  background: white;
-  border: 1px solid #e2e7ef;
+  background: var(--fb-ffffff, #fff);
+  border: 1px solid var(--fb-e2e7ef);
   border-radius: 7px;
   padding: 9px 11px;
 }
 .filter-select mat-select {
   font-size: 11px;
-  color: #727d91;
+  color: var(--fb-727d91);
 }
 @media (max-width: 1150px) {
   .filter-select {

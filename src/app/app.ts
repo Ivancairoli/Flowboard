@@ -15,6 +15,25 @@ import { StoryDetail } from './components/story-detail/story-detail';
   styleUrl: './app.scss',
 })
 export class App {
+  readonly darkMode = signal(false);
+  constructor() {
+    let dark = false;
+    try {
+      const saved = localStorage.getItem('flowboard-theme');
+      dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch {}
+    this.applyTheme(dark);
+  }
+  toggleTheme() {
+    const dark = !this.darkMode();
+    this.applyTheme(dark);
+    try { localStorage.setItem('flowboard-theme', dark ? 'dark' : 'light'); } catch {}
+  }
+  private applyTheme(dark: boolean) {
+    this.darkMode.set(dark);
+    document.documentElement.classList.toggle('dark-theme', dark);
+  }
+
   readonly board = inject(BoardStore);
   readonly stories = this.board.stories;
   readonly query = signal('');

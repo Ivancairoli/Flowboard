@@ -81,23 +81,23 @@ main {
   gap: 10px;
   padding: 5px 0 8px;
   flex-shrink: 0;
-  color: #68788e;
+  color: var(--fb-68788e);
   font-size: 11px;
 }
 .connection-status button {
   flex-shrink: 0;
-  border: 1px solid #d7deec;
+  border: 1px solid var(--fb-d7deec);
   border-radius: 5px;
   padding: 5px 9px;
-  background: white;
-  color: #3a62bd;
+  background: var(--fb-ffffff, #fff);
+  color: var(--fb-3a62bd);
 }
 .connection-error {
-  color: #ad414c;
+  color: var(--fb-ad414c);
 }
 .connection-warning {
   margin: 0 0 6px;
   font-size: 11px;
-  color: #966b21;
+  color: var(--fb-966b21);
   flex-shrink: 0;
 }

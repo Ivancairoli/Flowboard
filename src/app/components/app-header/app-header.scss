@@ -5,8 +5,8 @@
 .topbar {
   flex-shrink: 0;
   height: 76px;
-  background: #fff;
-  border-bottom: 1px solid #e8eaf0;
+  background: var(--fb-ffffff);
+  border-bottom: 1px solid var(--fb-e8eaf0);
   display: flex;
   align-items: center;
   padding: 0 32px;
@@ -20,10 +20,10 @@
   font-weight: 750;
   letter-spacing: -1px;
   text-decoration: none;
-  color: #17213b;
+  color: var(--fb-17213b);
 }
 .logo {
-  background: #3767ed;
+  background: var(--fb-3767ed);
   color: #fff;
   width: 32px;
   height: 34px;
@@ -40,8 +40,8 @@
   margin-left: -5px;
 }
 .product-subtitle {
-  color: #8a91a1;
-  border-left: 1px solid #e1e5ed;
+  color: var(--fb-8a91a1);
+  border-left: 1px solid var(--fb-e1e5ed);
   padding-left: 24px;
   font-size: 12px;
 }
@@ -55,13 +55,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid #e4e7ef;
+  border: 1px solid var(--fb-e4e7ef);
   border-radius: 7px;
   padding: 10px 12px;
   min-width: 132px;
 }
 .context-select > span {
-  color: #8c92a0;
+  color: var(--fb-8c92a0);
   font-size: 11px;
 }
 .context-select mat-select {
@@ -72,9 +72,9 @@
   gap: 7px;
   align-items: center;
   font-size: 10px;
-  color: #279676;
-  background: #ecfaf3;
-  border: 1px solid #dff3e9;
+  color: var(--fb-279676);
+  background: var(--fb-ecfaf3);
+  border: 1px solid var(--fb-dff3e9);
   padding: 8px 10px;
   border-radius: 6px;
   font-weight: 700;
@@ -89,7 +89,7 @@ i {
 }
 .top-divider {
   height: 25px;
-  border-left: 1px solid #e5e8f0;
+  border-left: 1px solid var(--fb-e5e8f0);
 }
 .avatar {
   width: 34px;
@@ -101,12 +101,12 @@ i {
   font-size: 11px;
   flex-shrink: 0;
   font-weight: 700;
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 1px #edf0f5;
+  border: 3px solid var(--fb-ffffff);
+  box-shadow: 0 0 0 1px var(--fb-edf0f5);
 }
 .ivan {
-  background: #d9e5f3;
-  color: #446387;
+  background: var(--fb-d9e5f3);
+  color: var(--fb-446387);
 }
 @media (max-width: 1150px) {
   .product-subtitle {
@@ -155,9 +155,9 @@ i {
 }
 
 .disconnected {
-  color: #8a94a4;
-  background: #f2f4f7;
-  border-color: #e3e7ee;
+  color: var(--fb-8a94a4);
+  background: var(--fb-f2f4f7);
+  border-color: var(--fb-e3e7ee);
 }
 .context-select strong {
   font-size: 12px;
@@ -210,11 +210,11 @@ i {
 }
 
 .disconnect {
-  background: #fff;
-  border: 1px solid #dde3ee;
+  background: var(--fb-ffffff);
+  border: 1px solid var(--fb-dde3ee);
   border-radius: 6px;
   padding: 8px 10px;
-  color: #53627e;
+  color: var(--fb-53627e);
   white-space: nowrap;
   cursor: pointer;
   font-size: 12px;
@@ -233,10 +233,10 @@ i {
 }
 .team-preferences,
 .team-preferences-panel button {
-  border: 1px solid #dde3ee;
+  border: 1px solid var(--fb-dde3ee);
   border-radius: 6px;
-  background: #fff;
-  color: #53627e;
+  background: var(--fb-ffffff);
+  color: var(--fb-53627e);
   padding: 8px 10px;
   cursor: pointer;
   white-space: nowrap;
@@ -253,8 +253,8 @@ i {
   max-height: 35vh;
   overflow: auto;
   padding: 14px 24px;
-  background: #f7f9fd;
-  border-bottom: 1px solid #dde3ee;
+  background: var(--fb-f7f9fd);
+  border-bottom: 1px solid var(--fb-dde3ee);
 }
 .preferences-heading {
   display: flex;
@@ -266,7 +266,7 @@ i {
   margin: 0;
 }
 .team-preferences-panel p {
-  color: #53627e;
+  color: var(--fb-53627e);
   font-size: 12px;
 }
 .team-preference-row {
@@ -283,16 +283,16 @@ i {
 .team-preference-row input {
   min-width: 0;
   padding: 8px;
-  border: 1px solid #dde3ee;
+  border: 1px solid var(--fb-dde3ee);
   border-radius: 6px;
   font: inherit;
 }
 .team-preference-row .favorite {
-  color: #976000;
-  background: #fff4d3;
+  color: var(--fb-976000);
+  background: var(--fb-fff4d3);
 }
 .preference-error {
-  color: #a23340;
+  color: var(--fb-a23340);
   font-size: 12px;
   padding: 8px 24px;
   margin: 0;
