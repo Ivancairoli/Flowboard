@@ -1,4 +1,4 @@
-import { remainingCapacity } from './capacity.mjs';
+import { remainingCapacity, capacityMembers } from './capacity.mjs';
 import { classifyTask } from './task-specialty.mjs';
 import { createTaskWriter } from './task-write.mjs';
 import { createHoursWriter, validateHoursRequest } from './task-hours.mjs';
@@ -413,7 +413,7 @@ export function createAzureClient(config, stateMap, fetchImpl = fetch) {
         ]);
         const active = items.filter(i => taskTypes.has(normalize(i.fields['System.WorkItemType'])) &&
           !['Completed', 'Removed'].includes(statesByType.get(i.fields['System.WorkItemType'])?.find(s=>s.name===i.fields['System.State'])?.category));
-        return { sprint: iteration.name, members: remainingCapacity(iteration, members.value || [], settings, off.daysOff || [], active), error: false };
+        return { sprint: iteration.name, members: remainingCapacity(iteration, capacityMembers(members), settings, off.daysOff || [], active), error: false };
       } catch { return { sprint: iteration.name, members: [], error: true }; }
     }));
     return {

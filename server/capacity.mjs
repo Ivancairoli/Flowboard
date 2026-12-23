@@ -1,3 +1,9 @@
+export function capacityMembers(response) {
+  const members = response?.teamMembers ?? response?.value;
+  if (!Array.isArray(members)) throw new Error('Unexpected capacity response');
+  return members;
+}
+
 export function remainingCapacity(iteration, capacities, settings, daysOff, items, today = new Date().toISOString().slice(0, 10)) {
   const start = iteration.attributes?.startDate?.slice(0, 10);
   const end = iteration.attributes?.finishDate?.slice(0, 10);
