@@ -49,7 +49,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-left: auto;
+  margin-left: 0;
 }
 .context-select {
   display: flex;
@@ -167,7 +167,7 @@ i {
 .top-controls {
   min-width: 0;
   flex: 1;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 .context-select {
   min-width: 0;
@@ -322,3 +322,21 @@ i {
 .sprint-name { margin-right: 10px; font-size: 12px; }
 .refresh-toggle:disabled { opacity: .45; cursor: wait; }
 .topbar { gap: 16px; }
+
+/* Keep navigation together and reserve the right edge for account actions. */
+.brand { flex-shrink: 0; }
+.topbar { min-height: 64px; height: auto; padding-top: 6px; padding-bottom: 6px; }
+.top-controls { margin-left: 0; justify-content: flex-start; }
+.context-select { height: 48px; flex: 0 1 210px; width: 210px; padding: 6px 12px; justify-content: center; }
+.context-select:has(.context-label) { gap: 2px; }
+.context-select > .context-label { display: block; font-size: 9px; line-height: 12px; }
+.context-select mat-select { width: 100%; line-height: 18px; }
+.sprint-select { flex-basis: 260px; width: 260px; }
+.top-controls > .live { margin-left: auto; }
+.team-preferences { flex-shrink: 0; }
+@media (max-width: 850px) {
+  .account-controls { margin-left: auto; }
+  .top-controls { flex-wrap: wrap; }
+  .context-select, .context-select:first-child { flex: 1 1 150px; width: auto; }
+  .sprint-select { flex-basis: 220px; }
+}
