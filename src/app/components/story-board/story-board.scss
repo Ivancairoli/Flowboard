@@ -170,3 +170,11 @@ h1 {
     font-size: 9px;
   }
 }
+
+.board-tools { display: flex; align-items: center; gap: 12px; }
+.capacity-menu { position: relative; font-size: 12px; }
+.capacity-menu summary { cursor: pointer; padding: 6px 10px; border: 1px solid var(--fb-e4e7ef); border-radius: 8px; }
+.capacity-panel { position: absolute; right: 0; top: 100%; z-index: 20; width: min(360px,85vw); max-height: 420px; overflow: auto; padding: 16px; background: var(--fb-ffffff); color: var(--fb-202738); border: 1px solid var(--fb-e4e7ef); border-radius: 12px; box-shadow: 0 8px 24px #0003; }
+.capacity-panel p { font-size: 11px; line-height: 1.5; }
+.capacity-member { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 10px 0; }
+.capacity-member small { width: 100%; }

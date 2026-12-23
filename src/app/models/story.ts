@@ -57,7 +57,9 @@ export type SprintOption = ScopeOption & {
   startDate: string | null;
   finishDate: string | null;
 };
+export type TeamCapacity = { sprint: string; error: boolean; members: { id: string; name: string; days: number; total: number; pending: number; available: number; missing: number }[] };
 export type BoardResponse = {
+  capacity?: TeamCapacity[];
   stories: Story[];
   context: BoardContext;
   syncedAt: string;

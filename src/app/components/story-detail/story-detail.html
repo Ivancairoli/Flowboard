@@ -47,7 +47,7 @@
       <h3>Tareas vinculadas</h3>
       <span>{{ story.progress === null ? 'Sin avance disponible' : story.progress + '%' }}</span>
     </div>
-    <button mat-button type="button" (click)="creating = true">＋ Crear tareas</button>
+    <button mat-button type="button" disabled title="Temporalmente deshabilitado mientras se validan nuevos requerimientos">＋ Crear tareas</button>
     <p class="detail-description">
       {{ story.message }}. El porcentaje representa tareas completadas, no esfuerzo ni tiempo
       restante.

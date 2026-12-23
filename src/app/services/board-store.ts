@@ -7,6 +7,7 @@ import { TaskSubmission, TaskCreationResult } from '../models/task-creation';
 @Injectable({ providedIn: 'root' })
 export class BoardStore implements OnDestroy {
   private readonly http = inject(HttpClient);
+  readonly capacity = signal<NonNullable<BoardResponse["capacity"]>>([]);
   readonly stories = signal<Story[]>([]);
   readonly context = signal<BoardResponse['context']>({
     organization: '',
@@ -137,6 +138,7 @@ export class BoardStore implements OnDestroy {
     this.requestId++;
     this.loading.set(false);
     this.stories.set([]);
+    this.capacity.set([]);
     this.syncedAt.set(null);
     this.warnings.set([]);
     this.error.set('');
@@ -265,6 +267,7 @@ export class BoardStore implements OnDestroy {
       );
       if (this.destroyed || request !== this.requestId) return;
       this.stories.set(board.stories);
+      this.capacity.set(board.capacity || []);
       this.context.set(board.context);
       this.syncedAt.set(board.syncedAt);
       this.warnings.set(board.warnings);

@@ -69,6 +69,8 @@
 
       <div class="content-layout" [class.panel-closed]="!selected()">
         <app-story-board
+          [capacity]="board.capacity()"
+          [team]="board.team()"
           [stories]="filtered()"
           [total]="stories().length"
           [owners]="owners()"

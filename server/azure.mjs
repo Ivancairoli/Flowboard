@@ -1,3 +1,4 @@
+import { remainingCapacity } from './capacity.mjs';
 import { classifyTask } from './task-specialty.mjs';
 import { createTaskWriter } from './task-write.mjs';
 import { createHoursWriter, validateHoursRequest } from './task-hours.mjs';
@@ -403,7 +404,20 @@ export function createAzureClient(config, stateMap, fetchImpl = fetch) {
       warnings.push(
         'El sprint tiene elementos pero ninguno es User Story, Caso de usuario, Product Backlog Item, Issue, Requirement, Bug o Error. Revisá los tipos de trabajo del proyecto.',
       );
+    const capacity = await Promise.all(selected.map(async iteration => {
+      try {
+        const base = teamUrl + '/_apis/work/teamsettings';
+        const [settings, members, off] = await Promise.all([
+          request(base), request(base + '/iterations/' + iteration.id + '/capacities'),
+          request(base + '/iterations/' + iteration.id + '/teamdaysoff')
+        ]);
+        const active = items.filter(i => taskTypes.has(normalize(i.fields['System.WorkItemType'])) &&
+          !['Completed', 'Removed'].includes(statesByType.get(i.fields['System.WorkItemType'])?.find(s=>s.name===i.fields['System.State'])?.category));
+        return { sprint: iteration.name, members: remainingCapacity(iteration, members.value || [], settings, off.daysOff || [], active), error: false };
+      } catch { return { sprint: iteration.name, members: [], error: true }; }
+    }));
     return {
+      capacity,
       stories,
       warnings,
       syncedAt: new Date().toISOString(),

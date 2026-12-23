@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter, model } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { StoryFilters } from '../story-filters/story-filters';
 import { StoryCard } from '../story-card/story-card';
-import { Story, TeamMember } from '../../models/story';
+import { Story, TeamMember, TeamCapacity } from '../../models/story';
 import { STORY_STAGES, storyStage } from '../../models/story-stage';
 
 @Component({
@@ -12,6 +12,8 @@ import { STORY_STAGES, storyStage } from '../../models/story-stage';
   styleUrl: './story-board.scss',
 })
 export class StoryBoard {
+  @Input() capacity: TeamCapacity[] = [];
+  @Input() team = "";
   get columns() {
     const stages = [
       ...STORY_STAGES,

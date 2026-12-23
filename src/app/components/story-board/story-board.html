@@ -3,7 +3,24 @@
     <h1>
       Historias seleccionadas <span>{{ total }}</span>
     </h1>
-    <span class="demo-label">Azure DevOps · Historias y tareas</span>
+    <div class="board-tools"><details class="capacity-menu">
+      <summary title="Disponibilidad del equipo">♙ Capacidad</summary>
+      <div class="capacity-panel"><strong>Disponibilidad · {{ team }}</strong>
+        <p>Desde hoy (día completo, UTC) hasta el fin del sprint. Descuenta días libres y horas pendientes de las tareas del equipo.</p>
+        @for (group of capacity; track $index) {
+          <h4>{{ group.sprint }}</h4>
+          @if (group.error) { <p>No se pudo consultar la capacidad.</p> }
+          @else {
+            @for (member of group.members; track member.id) {
+              <div class="capacity-member"><strong>{{ member.name }}</strong><span>{{ member.available }} h {{ member.available < 0 ? '(sobrecarga)' : 'disponibles' }}</span>
+              <small>{{ member.total }} h de capacidad · {{ member.pending }} h pendientes</small>
+              @if (member.missing) { <small>Estimación incompleta: {{ member.missing }} tarea(s) sin horas restantes.</small> }
+              </div>
+            } @empty { <p>Sin capacidad configurada.</p> }
+          }
+        } @empty { <p>Seleccioná un equipo y sprint.</p> }
+      </div>
+    </details><span class="demo-label">Azure DevOps · Historias y tareas</span></div>
   </div>
   <app-story-filters [(query)]="query" [(status)]="status" [(owner)]="owner" [owners]="owners" />
 
