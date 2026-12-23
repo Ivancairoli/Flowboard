@@ -340,3 +340,8 @@ i {
   .context-select, .context-select:first-child { flex: 1 1 150px; width: auto; }
   .sprint-select { flex-basis: 220px; }
 }
+
+.save-feedback { grid-column: 2 / -1; opacity: 0; transform: translateY(-4px); transition: opacity .2s ease, transform .2s ease; color: var(--fb-279676); font-size: 12px; min-height: 16px; }
+.save-feedback.visible { opacity: 1; transform: translateY(0); }
+.save-feedback.save-error { color: var(--fb-a23340); }
+@media (prefers-reduced-motion: reduce) { .save-feedback { transition: none; } }

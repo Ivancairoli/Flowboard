@@ -16,6 +16,7 @@ export class AppHeader implements OnChanges {
   @Output() themeChanged = new EventEmitter<void>();
   @Input() organization = '';
   personalizing = false;
+  saveStatus: Record<string, "success" | "error"> = {};
   preferenceError = '';
   preferences: Record<string, { alias: string; favorite: boolean }> = {};
   private get preferenceKey() {
@@ -24,6 +25,7 @@ export class AppHeader implements OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     if (!changes['organization'] && !changes['project']) return;
     this.preferences = {};
+    this.saveStatus = {};
     this.personalizing = false;
     this.preferenceError = '';
     if (!this.organization || !this.project) return;
@@ -61,17 +63,20 @@ export class AppHeader implements OnChanges {
         a.name.localeCompare(b.name),
     );
   }
+  clearSaveStatus(id: string) { delete this.saveStatus[id]; }
   savePreference(item: ScopeOption, change: Partial<{ alias: string; favorite: boolean }>) {
     if (!this.organization || !this.project) return;
     const entry = { ...this.preference(item), ...change };
     entry.alias = entry.alias.trim();
-    if (entry.alias.length > 80) return;
+    if (entry.alias.length > 80) { this.saveStatus[item.id] = 'error'; return; }
     const next = { ...this.preferences, [item.id]: entry };
     try {
       localStorage.setItem(this.preferenceKey, JSON.stringify(next));
       this.preferences = next;
+      this.saveStatus[item.id] = 'success';
       this.preferenceError = '';
     } catch {
+      this.saveStatus[item.id] = 'error';
       this.preferenceError =
         'No se pudo guardar. Revisá el almacenamiento del navegador e intentá nuevamente.';
     }

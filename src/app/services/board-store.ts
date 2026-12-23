@@ -308,14 +308,14 @@ export class BoardStore implements OnDestroy {
     this.requestId++;
     clearInterval(this.timer);
   }
-  async registerHours(project: string, storyId: number, taskId: number) {
+  async registerHours(project: string, storyId: number, taskId: number, hours: number) {
     const generation = this.generation;
     try {
       const result = await firstValueFrom(
         this.http
           .post<{ taskId: number; completedHours: number }>(
             '/api/task-hours',
-            { project, storyId, taskId, confirmed: true },
+            { project, storyId, taskId, hours, confirmed: true },
             { headers: this.sessionHeaders },
           )
           .pipe(timeout(60000)),

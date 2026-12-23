@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createAzureClient } from './azure.mjs';
 import { validateHoursRequest } from './task-hours.mjs';
 
-const input = { project: 'Pages', storyId: 1, taskId: 2, confirmed: true };
+const input = { hours: 4, project: 'Pages', storyId: 1, taskId: 2, confirmed: true };
 function setup(estimate = 4, completed = 0, states = [{ name: 'Cerrado', category: 'Completed' }]) {
   const story = {
     id: 1,
@@ -49,18 +49,18 @@ function setup(estimate = 4, completed = 0, states = [{ name: 'Cerrado', categor
 }
 test('registers fresh estimates once using PATCH and a revision guard, including zero and decimals', async () => {
   for (const estimate of [0, 4, 1.5]) {
-    const { client, task, writes } = setup(estimate, 8);
-    assert.deepEqual(await client.registerHours(input), { taskId: 2, completedHours: estimate });
+    const { client, task, writes } = setup(10, 8);
+    assert.deepEqual(await client.registerHours({ ...input, hours: estimate }), { taskId: 2, completedHours: estimate });
     assert.deepEqual(writes[0], [
       { op: 'test', path: '/rev', value: 3 },
       { op: 'add', path: '/fields/Microsoft.VSTS.Scheduling.CompletedWork', value: estimate },
       { op: 'add', path: '/fields/Microsoft.VSTS.Scheduling.RemainingWork', value: 0 },
       { op: 'add', path: '/fields/System.State', value: 'Cerrado' },
     ]);
-    await client.registerHours(input);
+    await client.registerHours({ ...input, hours: estimate });
     assert.equal(writes.length, 1);
     task.fields['Microsoft.VSTS.Scheduling.OriginalEstimate'] = 6;
-    assert.equal((await client.registerHours(input)).completedHours, 6);
+    assert.equal((await client.registerHours({ ...input, hours: estimate })).completedHours, estimate);
   }
 });
 test('closes already registered tasks using the configured final state', async () => {
@@ -121,3 +121,5 @@ test('rejects invalid requests, missing estimates and tasks outside the selected
     assert.equal(fixture.writes.length, 0);
   }
 });
+
+test('rejects missing, negative or non-finite actual hours', () => { for (const hours of [undefined, -1, NaN, Infinity, '2']) assert.throws(() => validateHoursRequest({...input, hours})); });

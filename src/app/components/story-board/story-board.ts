@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, model } from '@angular/core';
+import { Component, Input, Output, EventEmitter, model, HostListener, ElementRef, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { StoryFilters } from '../story-filters/story-filters';
 import { StoryCard } from '../story-card/story-card';
@@ -12,6 +12,21 @@ import { STORY_STAGES, storyStage } from '../../models/story-stage';
   styleUrl: './story-board.scss',
 })
 export class StoryBoard {
+  @ViewChild('capacityPanel') capacityPanel?: ElementRef<HTMLDetailsElement>;
+  @HostListener('document:click', ['$event'])
+  closeCapacityOutside(event: MouseEvent) {
+    const panel = this.capacityPanel?.nativeElement;
+    if (panel?.open && event.target instanceof Node && !panel.contains(event.target)) panel.open = false;
+  }
+  @HostListener('document:keydown.escape')
+  closeCapacity() {
+    const panel = this.capacityPanel?.nativeElement;
+    if (panel?.open) {
+      panel.open = false;
+      panel.querySelector('summary')?.focus();
+    }
+  }
+
   @Input() capacity: TeamCapacity[] = [];
   @Input() team = "";
   get columns() {

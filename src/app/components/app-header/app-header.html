@@ -140,13 +140,15 @@
           [id]="'alias-' + item.id"
           [attr.aria-label]="'Alias de ' + item.name"
           [value]="preference(item).alias"
+          (input)="clearSaveStatus(item.id)"
           maxlength="80"
           placeholder="Nombre personalizado"
           (keydown.enter)="savePreference(item, { alias: alias.value })"
         />
         <button type="button" (click)="savePreference(item, { alias: alias.value })">
-          Guardar alias
+          Guardar cambios
         </button>
+        <span class="save-feedback" [class.visible]="saveStatus[item.id]" [class.save-error]="saveStatus[item.id] === 'error'" role="status" aria-live="polite">{{ saveStatus[item.id] === 'success' ? '✓ Guardado' : saveStatus[item.id] === 'error' ? '✕ No se guardó' : '' }}</span>
       </div>
     }
   </section>

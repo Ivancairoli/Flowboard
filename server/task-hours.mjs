@@ -12,7 +12,8 @@ export function validateHoursRequest(input) {
     !Number.isSafeInteger(input.storyId) ||
     input.storyId < 1 ||
     !Number.isSafeInteger(input.taskId) ||
-    input.taskId < 1
+    input.taskId < 1 ||
+    typeof input.hours !== "number" || !Number.isFinite(input.hours) || input.hours < 0
   ) {
     throw new ConnectionError('INVALID_HOURS', 'Proyecto, historia y tarea inválidos.', 400);
   }
@@ -72,7 +73,7 @@ export function createHoursWriter({ projectUrl, request, batch }) {
       );
     }
     if (
-      task.fields['Microsoft.VSTS.Scheduling.CompletedWork'] !== estimate ||
+      task.fields['Microsoft.VSTS.Scheduling.CompletedWork'] !== input.hours ||
       task.fields['Microsoft.VSTS.Scheduling.RemainingWork'] !== 0 ||
       currentState !== finalState.name
     ) {
@@ -85,7 +86,7 @@ export function createHoursWriter({ projectUrl, request, batch }) {
         `${projectUrl}/_apis/wit/workitems/${task.id}`,
         [
           { op: 'test', path: '/rev', value: task.rev },
-          { op: 'add', path: '/fields/Microsoft.VSTS.Scheduling.CompletedWork', value: estimate },
+          { op: 'add', path: '/fields/Microsoft.VSTS.Scheduling.CompletedWork', value: input.hours },
           { op: 'add', path: '/fields/Microsoft.VSTS.Scheduling.RemainingWork', value: 0 },
           { op: 'add', path: '/fields/System.State', value: finalState.name },
         ],
@@ -93,6 +94,6 @@ export function createHoursWriter({ projectUrl, request, batch }) {
         'PATCH',
       );
     }
-    return { taskId: task.id, completedHours: estimate };
+    return { taskId: task.id, completedHours: input.hours };
   };
 }

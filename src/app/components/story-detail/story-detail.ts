@@ -28,11 +28,22 @@ export class StoryDetail implements OnChanges {
   readonly hourMessages = signal<Record<number, string>>({});
   async registerHours(taskId: number) {
     if (this.registering().has(taskId)) return;
+    const task = this.story.tasks.find(task => task.id === taskId);
+    const answer = window.prompt(
+      '¿Cuántas horas totales te tomó esta tarea? Se guardarán como trabajadas, las restantes quedarán en 0 y la tarea se finalizará.',
+      String(task?.completedHours || task?.estimatedHours || '')
+    );
+    if (answer === null) return;
+    const hours = Number(answer.trim().replace(',', '.'));
+    if (!answer.trim() || !Number.isFinite(hours) || hours < 0) {
+      this.hourMessages.update(messages => ({ ...messages, [taskId]: 'Ingresá una cantidad válida de horas (0 o más). Podés usar decimales.' }));
+      return;
+    }
     const { id, project } = this.story;
     this.registering.update((ids) => new Set([...ids, taskId]));
     this.hourMessages.update((messages) => ({ ...messages, [taskId]: '' }));
     try {
-      const result = await this.board.registerHours(project, id, taskId);
+      const result = await this.board.registerHours(project, id, taskId, hours);
       if (this.story.id === id && this.story.project === project)
         this.hourMessages.update((messages) => ({
           ...messages,

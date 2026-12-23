@@ -4,6 +4,7 @@ import { BoardStore } from '../../services/board-store';
 
 describe('Register task hours', () => {
   it('registers the chosen task, blocks repeated clicks and reports failures', async () => {
+    vi.spyOn(window, 'prompt').mockReturnValue('4');
     let resolve!: (value: { completedHours: number }) => void;
     const store = {
       registerHours: vi.fn().mockImplementation(
@@ -38,7 +39,7 @@ describe('Register task hours', () => {
     ).toBe(true);
     button.click();
     button.click();
-    expect(store.registerHours).toHaveBeenCalledExactlyOnceWith('Pages', 1, 2);
+    expect(store.registerHours).toHaveBeenCalledExactlyOnceWith('Pages', 1, 2, 4);
     resolve({ completedHours: 4 });
     await fixture.whenStable();
     expect(el.textContent).toContain('Registradas: 4 h.');
