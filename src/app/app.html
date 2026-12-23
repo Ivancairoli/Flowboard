@@ -7,6 +7,8 @@
 } @else {
   <app-header
     [darkMode]="darkMode()"
+    [refreshing]="board.loading() || board.catalogLoading()"
+    (refreshRequested)="board.retry()"
     (themeChanged)="toggleTheme()"
     [organization]="board.context().organization"
     [sessionBusy]="board.sessionLoading()"
@@ -56,13 +58,7 @@
             Actualizado {{ board.syncedAt() | date: 'HH:mm:ss' }} · Sincronización cada 60 s
           }
         </span>
-        <button
-          type="button"
-          (click)="board.retry()"
-          [disabled]="board.loading() || board.catalogLoading()"
-        >
-          {{ board.error() || board.catalogError() ? 'Reintentar' : 'Actualizar' }}
-        </button>
+
       </div>
       @if (board.sessionError()) {
         <p class="connection-warning" role="alert">{{ board.sessionError() }}</p>

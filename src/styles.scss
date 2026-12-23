@@ -344,3 +344,8 @@ color-scheme: dark;
 .theme-toggle:focus-visible { outline: 3px solid #4775df; outline-offset: 3px; }
 
 html.dark-theme .stage-heading { background: color-mix(in srgb, var(--stage-color) 18%, #262e3a); color: #e4eaf4; }
+
+.sprint-options-panel { border-radius: 14px !important; min-width: 280px !important; }
+.sprint-options-panel .mat-mdc-optgroup-label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.sprint-options-panel .mat-mdc-option { min-height: 42px; }
+.sprint-options-panel small { color: var(--fb-8a91a1); font-size: 12px; }

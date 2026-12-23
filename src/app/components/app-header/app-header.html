@@ -4,7 +4,7 @@
     >FlowBoard</a
   >
   <div class="top-controls">
-    <div class="context-select">
+    <div class="context-select"><span class="context-label">Equipo</span><span class="context-label">Proyecto</span>
       <mat-select
         aria-label="Proyecto"
         placeholder="Proyecto"
@@ -58,23 +58,24 @@
       <mat-select
         aria-label="Sprints"
         placeholder="Seleccionar sprints"
+        panelClass="sprint-options-panel"
         multiple
         [value]="selectedSprints"
         [disabled]="busy || !sprints.length"
         (selectionChange)="sprintsChange.emit($event.value)"
       >
         <mat-select-trigger
-          >{{ selectedSprints.length }} sprint(s) seleccionados</mat-select-trigger
+          >{{ selectedSprints.length }} sprint{{ selectedSprints.length === 1 ? "" : "s" }} seleccionado{{ selectedSprints.length === 1 ? "" : "s" }}</mat-select-trigger
         >
         @for (group of groups; track group.key) {
           <mat-optgroup [label]="group.label">
             @for (sprint of group.sprints; track sprint.id) {
               <mat-option [value]="sprint.id">
-                {{ sprint.name }} · {{ sprint.path }}
+                <strong class="sprint-name">{{ sprint.name }}</strong>
                 @if (sprint.startDate) {
                   <small>
-                    ({{ sprint.startDate | date: 'dd/MM/yy' : 'UTC' }} –
-                    {{ sprint.finishDate | date: 'dd/MM/yy' : 'UTC' }})</small
+                    {{ sprint.startDate | date: 'dd/MM' : 'UTC' }} –
+                    {{ sprint.finishDate | date: 'dd/MM/yy' : 'UTC' }}</small
                   >
                 }
               </mat-option>
@@ -88,6 +89,11 @@
     >
   </div>
   <div class="account-controls">
+    <button class="user-menu-toggle refresh-toggle" type="button" (click)="refreshRequested.emit()" [disabled]="refreshing" aria-label="Actualizar tablero" title="Actualizar tablero">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M20 7v5h-5M4 17v-5h5M19 11a7 7 0 0 0-12-5M5 13a7 7 0 0 0 12 5"/>
+      </svg>
+    </button>
     <button class="header-theme-toggle" type="button" (click)="themeChanged.emit()"
       [attr.aria-label]="darkMode ? 'Activar modo claro' : 'Activar modo oscuro'"
       [attr.title]="darkMode ? 'Activar modo claro' : 'Activar modo oscuro'"

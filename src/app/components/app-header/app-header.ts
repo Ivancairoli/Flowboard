@@ -10,6 +10,8 @@ import { ScopeOption, SprintOption } from '../../models/story';
   styleUrl: './app-header.scss',
 })
 export class AppHeader implements OnChanges {
+  @Input() refreshing = false;
+  @Output() refreshRequested = new EventEmitter<void>();
   @Input() darkMode = false;
   @Output() themeChanged = new EventEmitter<void>();
   @Input() organization = '';
@@ -87,18 +89,21 @@ export class AppHeader implements OnChanges {
   @Output() readonly projectChange = new EventEmitter<string>();
   @Output() readonly teamChange = new EventEmitter<string>();
   @Output() readonly sprintsChange = new EventEmitter<string[]>();
-  readonly periods = [
-    { key: 'current', label: 'Actuales' },
-    { key: 'future', label: 'Futuros' },
-    { key: 'past', label: 'Pasados' },
-    { key: 'unscheduled', label: 'Sin fechas' },
-  ];
   get groups() {
-    return this.periods
-      .map((p) => ({
-        ...p,
-        sprints: this.sprints.filter((s) => (s.timeFrame || 'unscheduled') === p.key),
-      }))
-      .filter((g) => g.sprints.length);
+    const date = (s: SprintOption) => {
+      const value = Date.parse(s.startDate || s.finishDate || '');
+      return Number.isFinite(value) ? value : -Infinity;
+    };
+    const groups = new Map<string, SprintOption[]>();
+    for (const sprint of [...this.sprints].sort((a, b) =>
+      date(b) - date(a) || b.name.localeCompare(a.name, 'es', { numeric: true }))) {
+      const parts = sprint.path.replaceAll('/', '\\').split('\\');
+      parts.pop();
+      const area = parts.join(' / ') || this.project;
+      const entries = groups.get(area) || [];
+      entries.push(sprint);
+      groups.set(area, entries);
+    }
+    return [...groups].map(([key, sprints]) => ({ key, label: 'Sprints de ' + key, sprints }));
   }
 }
