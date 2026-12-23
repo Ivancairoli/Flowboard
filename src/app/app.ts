@@ -5,12 +5,11 @@ import { BoardStore } from './services/board-store';
 import { ConnectionForm } from './components/connection-form/connection-form';
 import { AppHeader } from './components/app-header/app-header';
 import { Sidebar } from './components/sidebar/sidebar';
-import { SprintSummary } from './components/sprint-summary/sprint-summary';
 import { StoryBoard } from './components/story-board/story-board';
 import { StoryDetail } from './components/story-detail/story-detail';
 @Component({
   selector: 'app-root',
-  imports: [ConnectionForm, DatePipe, AppHeader, Sidebar, SprintSummary, StoryBoard, StoryDetail],
+  imports: [ConnectionForm, DatePipe, AppHeader, Sidebar, StoryBoard, StoryDetail],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

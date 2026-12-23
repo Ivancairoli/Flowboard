@@ -1,14 +1,17 @@
 import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatSelectModule } from '@angular/material/select';
 import { ScopeOption, SprintOption } from '../../models/story';
 @Component({
   selector: 'app-header',
-  imports: [MatSelectModule, DatePipe],
+  imports: [MatSelectModule, MatMenuModule, DatePipe],
   templateUrl: './app-header.html',
   styleUrl: './app-header.scss',
 })
 export class AppHeader implements OnChanges {
+  @Input() darkMode = false;
+  @Output() themeChanged = new EventEmitter<void>();
   @Input() organization = '';
   personalizing = false;
   preferenceError = '';

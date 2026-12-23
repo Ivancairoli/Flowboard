@@ -6,6 +6,8 @@
   />
 } @else {
   <app-header
+    [darkMode]="darkMode()"
+    (themeChanged)="toggleTheme()"
     [organization]="board.context().organization"
     [sessionBusy]="board.sessionLoading()"
     (disconnected)="board.disconnect()"
@@ -68,7 +70,7 @@
       @for (warning of board.warnings(); track warning) {
         <p class="connection-warning" role="status">{{ warning }}</p>
       }
-      <app-sprint-summary [stories]="stories()" />
+
       <div class="content-layout" [class.panel-closed]="!selected()">
         <app-story-board
           [stories]="filtered()"
@@ -91,4 +93,6 @@
   </div>
 }
 
+@if (!board.authenticated()) {
 <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-label]="darkMode() ? 'Activar modo claro' : 'Activar modo oscuro'" [attr.title]="darkMode() ? 'Activar modo claro' : 'Activar modo oscuro'" [attr.aria-pressed]="darkMode()">{{ darkMode() ? '☀' : '☾' }}</button>
+}
