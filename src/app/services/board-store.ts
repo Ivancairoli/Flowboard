@@ -248,7 +248,7 @@ export class BoardStore implements OnDestroy {
     }));
     await this.refresh();
   }
-  async refresh() {
+  async refresh(force = false) {
     if (
       !this.authenticated() ||
       this.destroyed ||
@@ -260,6 +260,7 @@ export class BoardStore implements OnDestroy {
     const request = ++this.requestId;
     let params = new HttpParams().set('project', this.project()).set('team', this.team());
     for (const id of this.selectedSprints()) params = params.append('sprint', id);
+    if (force) params = params.set('refresh', 'true');
     this.loading.set(true);
     try {
       const board = await firstValueFrom(
@@ -279,7 +280,7 @@ export class BoardStore implements OnDestroy {
     }
   }
   retry() {
-    return this.catalogError() ? this.initialize() : this.refresh();
+    return this.catalogError() ? this.initialize() : this.refresh(true);
   }
   async createTasks(input: TaskSubmission): Promise<{ results: TaskCreationResult[] }> {
     try {

@@ -178,3 +178,8 @@ h1 {
 .capacity-panel p { font-size: 11px; line-height: 1.5; }
 .capacity-member { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 10px 0; }
 .capacity-member small { width: 100%; }
+
+.capacity-bar { width: 100%; height: 6px; border-radius: 4px; background: #24987325; overflow: hidden; }
+.capacity-bar span { display: block; height: 100%; background: #249873; border-radius: inherit; }
+.capacity-bar.overloaded { background: #c44f5b25; }
+.capacity-bar.overloaded span { background: #c44f5b; }

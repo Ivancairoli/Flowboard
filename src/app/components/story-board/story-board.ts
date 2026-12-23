@@ -27,6 +27,9 @@ export class StoryBoard {
     }
   }
 
+  capacityPercent(total: number, pending: number) {
+    return total > 0 ? Math.min(100, Math.max(0, pending / total * 100)) : pending > 0 ? 100 : 0;
+  }
   @Input() capacity: TeamCapacity[] = [];
   @Input() team = "";
   get columns() {

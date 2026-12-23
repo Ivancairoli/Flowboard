@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnDestroy, ChangeDetectorRef, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSelectModule } from '@angular/material/select';
@@ -9,13 +9,21 @@ import { ScopeOption, SprintOption } from '../../models/story';
   templateUrl: './app-header.html',
   styleUrl: './app-header.scss',
 })
-export class AppHeader implements OnChanges {
+export class AppHeader implements OnChanges, OnDestroy {
   @Input() refreshing = false;
   @Output() refreshRequested = new EventEmitter<void>();
   @Input() darkMode = false;
   @Output() themeChanged = new EventEmitter<void>();
   @Input() organization = '';
   personalizing = false;
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly feedbackTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  ngOnDestroy() { for (const timer of this.feedbackTimers.values()) clearTimeout(timer); }
+  private showSaveStatus(id: string, status: "success" | "error") {
+    clearTimeout(this.feedbackTimers.get(id));
+    this.saveStatus[id] = status;
+    this.feedbackTimers.set(id, setTimeout(() => { delete this.saveStatus[id]; this.feedbackTimers.delete(id); this.changeDetector.markForCheck(); }, 3000));
+  }
   saveStatus: Record<string, "success" | "error"> = {};
   preferenceError = '';
   preferences: Record<string, { alias: string; favorite: boolean }> = {};
@@ -68,15 +76,15 @@ export class AppHeader implements OnChanges {
     if (!this.organization || !this.project) return;
     const entry = { ...this.preference(item), ...change };
     entry.alias = entry.alias.trim();
-    if (entry.alias.length > 80) { this.saveStatus[item.id] = 'error'; return; }
+    if (entry.alias.length > 80) { this.showSaveStatus(item.id, 'error'); return; }
     const next = { ...this.preferences, [item.id]: entry };
     try {
       localStorage.setItem(this.preferenceKey, JSON.stringify(next));
       this.preferences = next;
-      this.saveStatus[item.id] = 'success';
+      this.showSaveStatus(item.id, 'success');
       this.preferenceError = '';
     } catch {
-      this.saveStatus[item.id] = 'error';
+      this.showSaveStatus(item.id, 'error');
       this.preferenceError =
         'No se pudo guardar. Revisá el almacenamiento del navegador e intentá nuevamente.';
     }

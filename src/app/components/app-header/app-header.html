@@ -145,10 +145,9 @@
           placeholder="Nombre personalizado"
           (keydown.enter)="savePreference(item, { alias: alias.value })"
         />
-        <button type="button" (click)="savePreference(item, { alias: alias.value })">
-          Guardar cambios
+        <button class="save-alias" type="button" (click)="savePreference(item, { alias: alias.value })" [class.saved]="saveStatus[item.id] === 'success'" [class.save-failed]="saveStatus[item.id] === 'error'">
+          <span aria-live="polite">@if (saveStatus[item.id]) { <span class="save-icon">{{ saveStatus[item.id] === 'success' ? '✓' : '✕' }}</span> {{ saveStatus[item.id] === 'success' ? 'Guardado' : 'No se guardó' }} } @else { Guardar cambios }</span>
         </button>
-        <span class="save-feedback" [class.visible]="saveStatus[item.id]" [class.save-error]="saveStatus[item.id] === 'error'" role="status" aria-live="polite">{{ saveStatus[item.id] === 'success' ? '✓ Guardado' : saveStatus[item.id] === 'error' ? '✕ No se guardó' : '' }}</span>
       </div>
     }
   </section>

@@ -345,3 +345,10 @@ i {
 .save-feedback.visible { opacity: 1; transform: translateY(0); }
 .save-feedback.save-error { color: var(--fb-a23340); }
 @media (prefers-reduced-motion: reduce) { .save-feedback { transition: none; } }
+
+.save-alias { min-width: 128px; transition: color .2s ease, background-color .2s ease; }
+.save-alias.saved { color: var(--fb-279676); }
+.save-alias.save-failed { color: var(--fb-a23340); }
+.save-icon { display: inline-block; animation: feedback-in .2s ease; }
+@keyframes feedback-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .save-icon { animation: none; } }

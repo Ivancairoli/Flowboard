@@ -195,7 +195,7 @@ export function createServer(options = {}) {
         entry = {};
         cache.set(key, entry);
       }
-      if (!entry.data || Date.now() - entry.at >= 30000) {
+      if (!entry.data || Date.now() - entry.at >= 30000 || (url.pathname === '/api/board' && url.searchParams.get('refresh') === 'true')) {
         entry.pending ||= Promise.resolve()
           .then(() => {
             if (url.pathname === '/api/projects') return load.projects();

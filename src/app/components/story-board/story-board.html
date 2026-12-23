@@ -13,6 +13,7 @@
           @else {
             @for (member of group.members; track member.id) {
               <div class="capacity-member"><strong>{{ member.name }}</strong><span>{{ member.available }} h {{ member.available < 0 ? '(sobrecarga)' : 'disponibles' }}</span>
+              <div class="capacity-bar" [class.overloaded]="member.available < 0" role="progressbar" [attr.aria-label]="'Carga de ' + member.name" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="capacityPercent(member.total, member.pending)" [attr.aria-valuetext]="member.pending + ' horas pendientes de ' + member.total + ' horas disponibles'"><span [style.width.%]="capacityPercent(member.total, member.pending)"></span></div>
               <small>{{ member.total }} h de capacidad · {{ member.pending }} h pendientes</small>
               @if (member.missing) { <small>Estimación incompleta: {{ member.missing }} tarea(s) sin horas restantes.</small> }
               </div>
