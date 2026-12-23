@@ -10,8 +10,6 @@ import { ScopeOption, SprintOption } from '../../models/story';
   styleUrl: './app-header.scss',
 })
 export class AppHeader implements OnChanges, OnDestroy {
-  @Input() refreshing = false;
-  @Output() refreshRequested = new EventEmitter<void>();
   @Input() darkMode = false;
   @Output() themeChanged = new EventEmitter<void>();
   @Input() organization = '';

@@ -7,8 +7,6 @@
 } @else {
   <app-header
     [darkMode]="darkMode()"
-    [refreshing]="board.loading() || board.catalogLoading()"
-    (refreshRequested)="board.retry()"
     (themeChanged)="toggleTheme()"
     [organization]="board.context().organization"
     [sessionBusy]="board.sessionLoading()"

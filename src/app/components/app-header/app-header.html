@@ -89,11 +89,6 @@
     >
   </div>
   <div class="account-controls">
-    <button class="user-menu-toggle refresh-toggle" type="button" (click)="refreshRequested.emit()" [disabled]="refreshing" aria-label="Actualizar tablero" title="Actualizar tablero">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M20 7v5h-5M4 17v-5h5M19 11a7 7 0 0 0-12-5M5 13a7 7 0 0 0 12 5"/>
-      </svg>
-    </button>
     <button class="header-theme-toggle" type="button" (click)="themeChanged.emit()"
       [attr.aria-label]="darkMode ? 'Activar modo claro' : 'Activar modo oscuro'"
       [attr.title]="darkMode ? 'Activar modo claro' : 'Activar modo oscuro'"
